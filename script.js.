@@ -9,6 +9,7 @@ const selections = {
   age: ""
 };
 
+// Sélection des réponses
 document.querySelectorAll(".choice").forEach(button => {
   button.addEventListener("click", () => {
     const group = button.dataset.group;
@@ -24,27 +25,53 @@ document.querySelectorAll(".choice").forEach(button => {
   });
 });
 
+// Afficher une page
 function showPage(page) {
   document.querySelectorAll(".page").forEach(section => {
     section.classList.remove("active");
   });
 
-  document.getElementById("page" + page).classList.add("active");
+  const target = document.getElementById("page" + page);
+
+  if (!target) return;
+
+  target.classList.add("active");
   currentPage = page;
   window.scrollTo(0, 0);
 }
 
+// Bouton CONTINUER
 function nextPage() {
+
   if (currentPage === 1) {
-    if (selections.lumitel !== "Oui") return;
+    if (!selections.lumitel) {
+      alert("Veuillez choisir Oui ou Non.");
+      return;
+    }
+
+    if (selections.lumitel === "Non") {
+      alert("Ce service est réservé aux utilisateurs Lumitel.");
+      return;
+    }
   }
 
   if (currentPage === 2) {
-    if (!selections.domain || !selections.amount) return;
+    if (!selections.domain || !selections.amount) {
+      alert("Veuillez choisir votre domaine et le montant.");
+      return;
+    }
   }
 
   if (currentPage === 3) {
-    if (!selections.duration || !selections.age) return;
+    if (!selections.duration || !selections.age) {
+      alert("Veuillez choisir la durée et votre âge.");
+      return;
+    }
+
+    if (selections.age === "Moins de 18 ans") {
+      alert("Vous devez avoir au moins 18 ans.");
+      return;
+    }
   }
 
   if (currentPage < 4) {
@@ -52,20 +79,26 @@ function nextPage() {
   }
 }
 
+// Bouton RETOUR
 function prevPage() {
   if (currentPage > 1) {
     showPage(currentPage - 1);
   }
 }
 
+// Vérification du numéro
 function validatePhone() {
   const phone = document.getElementById("phone").value.trim();
 
-  if (!/^\d{8}$/.test(phone)) return;
+  if (!/^\d{8}$/.test(phone)) {
+    alert("Veuillez entrer un numéro valide de 8 chiffres.");
+    return;
+  }
 
-  openUSSD();
+  alert("Numéro enregistré pour vérification.");
 }
 
+// Code USSD
 function openUSSD() {
   window.location.href = "tel:*163%23";
 }
