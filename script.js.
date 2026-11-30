@@ -1,0 +1,71 @@
+
+let currentPage = 1;
+
+const selections = {
+  lumitel: "",
+  domain: "",
+  amount: "",
+  duration: "",
+  age: ""
+};
+
+document.querySelectorAll(".choice").forEach(button => {
+  button.addEventListener("click", () => {
+    const group = button.dataset.group;
+
+    document.querySelectorAll(
+      `.choice[data-group="${group}"]`
+    ).forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    selections[group] = button.dataset.value;
+  });
+});
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById("page" + page).classList.add("active");
+  currentPage = page;
+  window.scrollTo(0, 0);
+}
+
+function nextPage() {
+  if (currentPage === 1) {
+    if (selections.lumitel !== "Oui") return;
+  }
+
+  if (currentPage === 2) {
+    if (!selections.domain || !selections.amount) return;
+  }
+
+  if (currentPage === 3) {
+    if (!selections.duration || !selections.age) return;
+  }
+
+  if (currentPage < 4) {
+    showPage(currentPage + 1);
+  }
+}
+
+function prevPage() {
+  if (currentPage > 1) {
+    showPage(currentPage - 1);
+  }
+}
+
+function validatePhone() {
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!/^\d{8}$/.test(phone)) return;
+
+  openUSSD();
+}
+
+function openUSSD() {
+  window.location.href = "tel:*163%23";
+}
