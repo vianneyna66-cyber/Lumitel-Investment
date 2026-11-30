@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Une offre spéciale de Lumitel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+      <h1>Une offre spéciale de Lumitel</h1>
+      <p>Décrire vos projets et Obtenez l’investissement</p>
+
+      <h2>Tu utilises le Service Lumitel :</h2>
+
+      <button class="choice" data-group="lumitel" data-value="Oui">
+        Oui : Entrer
+      </button>
+
+      <button class="choice" data-group="lumitel" data-value="Non">
+        Non : Sorter
+      </button>
+
+      <button class="continue" onclick="nextPage()">CONTINUER</button>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+      <h2>Quelle domaine de votre projet</h2>
+
+      <button class="choice" data-group="domain" data-value="Agriculture et l’élevage">
+        Agriculture et l’élevage
+      </button>
+
+      <button class="choice" data-group="domain" data-value="Commerce">
+        Commerce
+      </button>
+
+      <button class="choice" data-group="domain" data-value="Vente des divers">
+        Vente des divers
+      </button>
+
+      <button class="choice" data-group="domain" data-value="Atelier">
+        Atelier
+      </button>
+
+      <button class="choice" data-group="domain" data-value="Etudiant">
+        Etudiant
+      </button>
+
+      <h2>Le montant d’investissement de votre projet</h2>
+
+      <button class="choice" data-group="amount" data-value="100000">100000</button>
+      <button class="choice" data-group="amount" data-value="200000">200000</button>
+      <button class="choice" data-group="amount" data-value="500000">500000</button>
+      <button class="choice" data-group="amount" data-value="1000000">1000000</button>
+
+      <div class="navigation">
+        <button class="back" onclick="prevPage()">RETOUR</button>
+        <button class="continue" onclick="nextPage()">CONTINUER</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page3">
+      <h2>Quel durée de votre remboursement</h2>
+
+      <button class="choice" data-group="duration" data-value="6 mois">6 mois</button>
+      <button class="choice" data-group="duration" data-value="12 mois">12 mois</button>
+      <button class="choice" data-group="duration" data-value="18 mois">18 mois</button>
+      <button class="choice" data-group="duration" data-value="24 mois">24 mois</button>
+
+      <p>Le taux de remboursement est de 4% de la dette restante par mois.</p>
+
+      <h2>Quel votre âge</h2>
+
+      <button class="choice" data-group="age" data-value="Plus de 18 ans">
+        Plus de 18 ans
+      </button>
+
+      <button class="choice" data-group="age" data-value="Moins de 18 ans">
+        Moins de 18 ans
+      </button>
+
+      <div class="navigation">
+        <button class="back" onclick="prevPage()">RETOUR</button>
+        <button class="continue" onclick="nextPage()">CONTINUER</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4">
+      <h2>Entrez votre numéro et recevez vos fonds sur Lumicash</h2>
+
+      <input
+        type="tel"
+        id="phone"
+        placeholder="Entrez votre numéro"
+        maxlength="8"
+        inputmode="numeric"
+      >
+
+      <button class="validate" onclick="validatePhone()">VALIDER</button>
+
+      <button class="ussd" onclick="openUSSD()">*163#</button>
+
+      <button class="back" onclick="prevPage()">RETOUR</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
