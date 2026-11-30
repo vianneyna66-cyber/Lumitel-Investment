@@ -1,0 +1,153 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 450px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  font-size: 28px;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(229, 57, 53, 0.45);
+}
+
+h2 {
+  font-size: 19px;
+  margin: 25px 0 15px;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(229, 57, 53, 0.4);
+}
+
+p {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(229, 57, 53, 0.4);
+  line-height: 1.6;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  border: 1px solid #34445b;
+  border-radius: 10px;
+  background: #1b2638;
+  color: white;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice.selected {
+  border: 2px solid #f5c400;
+  color: #f5c400;
+  background: #263248;
+}
+
+.continue {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  background: #f5c400;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.validate {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #e53935;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ussd {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid #e53935;
+  border-radius: 10px;
+  background: #1b2638;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  border: 1px solid #34445b;
+  border-radius: 10px;
+  background: #1b2638;
+  color: white;
+  font-size: 18px;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.navigation .continue {
+  flex: 1;
+  margin-top: 0;
+}
+
+.back {
+  padding: 15px;
+  border: 1px solid #34445b;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#page4 .back {
+  width: 100%;
+  margin-top: 20px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+}
