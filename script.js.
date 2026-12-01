@@ -9,34 +9,65 @@ const selections = {
   age: ""
 };
 
-// Sélection des réponses
+// Création des messages d'information
+document.querySelectorAll(".page").forEach(page => {
+  const message = document.createElement("p");
+  message.className = "feedback";
+  message.setAttribute("role", "status");
+  message.setAttribute("aria-live", "polite");
+  page.appendChild(message);
+});
+
+function showMessage(message) {
+  const activePage = document.querySelector(".page.active");
+  const feedback = activePage.querySelector(".feedback");
+  feedback.textContent = message;
+}
+
+function clearMessage() {
+  document.querySelectorAll(".feedback").forEach(item => {
+    item.textContent = "";
+  });
+}
+
+// Gestion des boutons de sélection
 document.querySelectorAll(".choice").forEach(button => {
   button.addEventListener("click", () => {
     const group = button.dataset.group;
+    const value = button.dataset.value;
+
+    if (!group || !(group in selections)) return;
 
     document.querySelectorAll(
       `.choice[data-group="${group}"]`
     ).forEach(item => {
       item.classList.remove("selected");
+      item.setAttribute("aria-pressed", "false");
     });
 
     button.classList.add("selected");
-    selections[group] = button.dataset.value;
+    button.setAttribute("aria-pressed", "true");
+
+    selections[group] = value;
+
+    clearMessage();
   });
 });
 
 // Afficher une page
 function showPage(page) {
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
-  });
-
   const target = document.getElementById("page" + page);
 
   if (!target) return;
 
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
   target.classList.add("active");
   currentPage = page;
+
+  clearMessage();
   window.scrollTo(0, 0);
 }
 
@@ -45,31 +76,41 @@ function nextPage() {
 
   if (currentPage === 1) {
     if (!selections.lumitel) {
-      alert("Veuillez choisir Oui ou Non.");
+      showMessage("Veuillez sélectionner Oui ou Non.");
       return;
     }
 
     if (selections.lumitel === "Non") {
-      alert("Ce service est réservé aux utilisateurs Lumitel.");
+      showMessage("Ce service est réservé aux utilisateurs Lumitel.");
       return;
     }
   }
 
   if (currentPage === 2) {
-    if (!selections.domain || !selections.amount) {
-      alert("Veuillez choisir votre domaine et le montant.");
+    if (!selections.domain) {
+      showMessage("Veuillez sélectionner le domaine de votre projet.");
+      return;
+    }
+
+    if (!selections.amount) {
+      showMessage("Veuillez sélectionner le montant souhaité.");
       return;
     }
   }
 
   if (currentPage === 3) {
-    if (!selections.duration || !selections.age) {
-      alert("Veuillez choisir la durée et votre âge.");
+    if (!selections.duration) {
+      showMessage("Veuillez sélectionner la durée de remboursement.");
+      return;
+    }
+
+    if (!selections.age) {
+      showMessage("Veuillez sélectionner votre âge.");
       return;
     }
 
     if (selections.age === "Moins de 18 ans") {
-      alert("Vous devez avoir au moins 18 ans.");
+      showMessage("Vous devez avoir au moins 18 ans.");
       return;
     }
   }
@@ -88,17 +129,27 @@ function prevPage() {
 
 // Vérification du numéro
 function validatePhone() {
-  const phone = document.getElementById("phone").value.trim();
+  const phoneInput = document.getElementById("phone");
+  const phone = phoneInput.value.trim();
 
   if (!/^\d{8}$/.test(phone)) {
-    alert("Veuillez entrer un numéro valide de 8 chiffres.");
+    showMessage("Erreur : entrez un numéro de téléphone de 8 chiffres.");
+    phoneInput.focus();
     return;
   }
 
-  alert("Numéro enregistré pour vérification.");
+  showMessage(
+    "Numéro vérifié sur cet appareil. Aucune transaction n'a été effectuée. Vérifiez les conditions de l'offre auprès de Lumitel."
+  );
 }
 
-// Code USSD
+// Ouverture manuelle du code USSD
 function openUSSD() {
+  const confirmation = window.confirm(
+    "Voulez-vous ouvrir le composeur téléphonique pour le code *163# ? Vous devrez vérifier et confirmer vous-même toute opération."
+  );
+
+  if (!confirmation) return;
+
   window.location.href = "tel:*163%23";
 }
